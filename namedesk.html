@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="id">
+<head>
+<script>(function(){if(!/[?&]embed=1/.test(location.search))return;function ap(t){document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}try{ap(localStorage.getItem('ghub_theme_eff'))}catch(e){}addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.ghub==='theme')ap(e.data.v)})})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAME DESK</title>
+<style>
+/* =====================================================
+   CORPORATE RED · BLUE · WHITE  (mengikuti referensi GUESTHUB)
+   ===================================================== */
+:root{
+  --red:#E60012;--red-dark:#C4000F;--red-soft:#FDECEE;--red-line:#F6B8BE;
+  --blue:#1E56D6;--blue-dark:#173FA3;--blue-soft:#E9F0FD;--navy:#14213D;
+  --green:#16A34A;--green-soft:#E6F6EC;--amber-soft:#FFF4D6;
+  --ink:#1B2336;--muted:#6B7488;--bg:#F5F7FB;--card:#fff;--line:#E6EAF2;
+  --sh:0 1px 2px rgba(20,33,61,.04),0 4px 16px rgba(20,33,61,.06);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ---------- Header putih ---------- */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:14px max(22px,calc((100% - 1160px)/2))}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{position:relative;width:42px;height:42px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 4px 10px rgba(230,0,18,.28)}
+.logo::after{content:"";position:absolute;right:-4px;bottom:-4px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:2.5px solid #fff}
+h1{margin:0;font-size:20px;letter-spacing:.06em;font-weight:800;color:var(--navy)}
+header p{margin:1px 0 0;color:var(--muted);font-size:12.5px}
+.hdr-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;font-weight:600;color:var(--blue);background:var(--blue-soft);padding:6px 13px;border-radius:99px}
+.tour-btn{border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:700;font-size:13px;color:#fff;background:var(--red);cursor:pointer;box-shadow:0 4px 12px rgba(230,0,18,.28);transition:.15s}
+.tour-btn:hover{background:var(--red-dark)}
+main{max-width:1160px;margin:22px auto 0;padding:0 20px 40px}
+
+/* ---------- Template & mode ---------- */
+.template-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 16px}
+.template-card{position:relative;display:flex;align-items:center;gap:13px;min-width:0;text-align:left;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);font:inherit;box-shadow:var(--sh);transition:.15s}
+.template-card:hover{border-color:#CBD4E6;transform:translateY(-2px)}
+.template-card.active{border-color:var(--red);background:#FFFAFA;box-shadow:0 0 0 3px rgba(230,0,18,.08),var(--sh)}
+.template-card.active::after{content:"✓";position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.template-icon{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.template-card:nth-child(1) .template-icon{background:var(--red-soft)}
+.template-card:nth-child(3) .template-icon{background:var(--green-soft)}
+.template-card strong{display:block;font-size:13.5px;line-height:1.3;color:var(--navy)}
+.template-card small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+
+.modebar{display:flex;gap:4px;background:#fff;border:1px solid var(--line);padding:4px;border-radius:10px;margin:0 0 16px;width:max-content;max-width:100%;box-shadow:var(--sh)}
+.modebtn{border:0;background:transparent;color:var(--muted);border-radius:7px;padding:9px 18px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:.15s}
+.modebtn:hover{color:var(--red);background:var(--red-soft)}
+.modebtn.active{background:var(--red);color:#fff;box-shadow:0 4px 10px rgba(230,0,18,.28)}
+
+/* ---------- Alur proses ---------- */
+.process-guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 18px;box-shadow:var(--sh)}
+.process-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.process-heading strong{font-size:14px;color:var(--navy)}
+.process-heading span{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:99px}
+.process-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.process-node{position:relative;min-width:0;padding:11px 10px;border-radius:10px;background:#F5F7FB;color:#8791A5;border:1px solid transparent;transition:all .3s}
+.process-node:not(:last-child)::after{content:'›';position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);z-index:2;color:#B5BDCE;font-size:22px;font-weight:800}
+.process-node.active{background:var(--red-soft);border-color:var(--red-line);color:var(--red-dark)}
+.process-node.done{background:var(--green-soft);color:#157A3C}
+.process-node .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#E1E6F0;color:#6B7488;font-size:11px;font-weight:800;margin-bottom:7px}
+.process-node.active .num{background:var(--red);color:#fff;animation:flowPulse 1.8s infinite}
+.process-node.done .num{background:var(--green);color:#fff}
+.process-node b{display:block;font-size:12px;line-height:1.3}
+.process-node small{display:block;font-size:10.5px;line-height:1.35;margin-top:3px;opacity:.85}
+.process-caption{font-size:12px;color:var(--muted);margin:11px 1px 0;min-height:16px}
+@keyframes flowPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,0,18,.35)}50%{box-shadow:0 0 0 6px rgba(230,0,18,0)}}
+
+/* ---------- Panel ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--sh)}
+.panel h2{font-size:17px;margin:0 0 4px;color:var(--navy);font-weight:700}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.single-panel{grid-column:1/-1}
+.single-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:26px;align-items:start}
+.single-fields{display:grid;gap:13px}
+
+.upload{display:block;width:100%;min-height:150px;border:2px dashed var(--red-line);background:#FFF9F9;border-radius:12px;padding:22px 18px;text-align:center;cursor:pointer;transition:.2s;overflow:hidden}
+.upload:hover{border-color:var(--red);background:var(--red-soft)}
+.upload .ico{font-size:32px;line-height:1.2;margin-bottom:6px}
+.upload strong{display:block;margin:6px 0;color:var(--navy);overflow-wrap:anywhere}
+.upload small{display:block;color:var(--muted);line-height:1.45}
+input[type=file]{display:none}
+
+/* ---------- Tombol ---------- */
+.btn{border:1.5px solid transparent;border-radius:8px;padding:10px 18px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.primary{background:var(--red);color:#fff;box-shadow:0 6px 14px rgba(230,0,18,.28)}
+.primary:hover{background:var(--red-dark)}
+.secondary{background:#fff;color:var(--red);border-color:var(--red)}
+.secondary:hover{background:var(--red-soft)}
+.ghost{background:#fff;color:#4A5468;border-color:var(--line)}
+.ghost:hover{background:#F5F7FB}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.hint{font-size:12px;color:var(--muted);margin-top:13px}
+
+/* ---------- Isian ---------- */
+.mapping{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.field select,.field input{width:100%;padding:10px 12px;border:1px solid #D5DBE8;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.field select:focus,.field input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,86,214,.15)}
+.field-qty{max-width:150px}
+
+/* ---------- Statistik & tabel ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}
+.stat{background:var(--blue-soft);border-radius:10px;padding:12px;border:1px solid #D6E2FA}
+.stat:nth-child(2){background:var(--green-soft);border-color:#C6E8D1}
+.stat:nth-child(3){background:var(--red-soft);border-color:var(--red-line)}
+.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}
+.tablewrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}
+th{position:sticky;top:0;background:#F3F5F9;text-align:left;color:#5C667B;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+td,th{padding:10px 12px;border-bottom:1px solid #EDF0F6}
+tr:last-child td{border-bottom:0}
+tr.error{background:#FFF4F5}
+.pill{font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px;display:inline-block}
+.pill.ok{background:var(--green-soft);color:#157A3C}.pill.err{background:var(--red-soft);color:var(--red-dark)}
+.notice{padding:12px 14px;border-radius:10px;background:var(--blue-soft);color:#3C4A6B;font-size:12.5px;margin-top:14px}
+.notice strong{color:var(--blue-dark)}
+
+/* ---------- Pratinjau name desk ---------- */
+.preview{background:#F1F4FA;border:1px solid var(--line);border-radius:12px;padding:14px}
+.paper{width:100%;aspect-ratio:297/210;background:#fff;border-radius:4px;box-shadow:0 4px 16px rgba(20,33,61,.14);display:grid;place-items:start center;overflow:hidden}
+.desk{--r:2.085;--name-fs:7.9cqw;--co-fs:2.5cqw;--mark-fs:1.5cqw;
+  width:min(90%,calc(var(--r)*59.4%));aspect-ratio:var(--r);container-type:inline-size;
+  background:#fff;border-top:0;border-bottom:1px dashed #7b8494;display:grid;grid-template-rows:1fr 1fr;position:relative;color:#000;font-family:Arial,Helvetica,sans-serif}
+.desk::after{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid #1b2433;pointer-events:none}
+.half{display:grid;grid-template-rows:55fr 45fr;min-height:0;overflow:hidden}
+.half.top{transform:rotate(180deg)}
+.desk.food-template .half{grid-template-rows:1fr}
+.name,.company{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;min-width:0;padding:0 3%;font-weight:800;line-height:1}
+.name{font-size:var(--name-fs)}
+.company{font-size:var(--co-fs);font-weight:700;border-top:1px solid #1b2433}
+.t{white-space:nowrap}
+.toyota-mark{position:absolute;top:6%;left:2.5%;color:#d71920;font-size:var(--mark-fs);font-weight:900;letter-spacing:.08em;line-height:1}
+.previewnote{font-size:11.5px;color:#6B7488;margin:10px 0 0}
+footer{text-align:center;color:#8791A5;font-size:11.5px;margin-top:24px}
+footer b{color:var(--navy)}
+
+/* ---------- Daftar name desk ---------- */
+.queue{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.queue-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#F3F5F9;font-size:13px;color:var(--navy)}
+.queue ul{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto}
+.queue li{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid #EDF0F6;background:#fff}
+.queue .qn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--red-soft);color:var(--red-dark);font-size:11px;font-weight:800;display:grid;place-items:center}
+.queue .qt{flex:1;min-width:0}.queue .qt b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue .qt small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue .qq{font-size:11px;font-weight:800;color:var(--blue-dark);background:var(--blue-soft);padding:3px 8px;border-radius:99px}
+.queue .qb{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:14px}
+.queue .qb:hover{background:#F5F7FB}
+
+/* ---------- Panduan & nudge ---------- */
+.tour-root{position:fixed;inset:0;z-index:100;display:none}
+.tour-root.on{display:block}
+.tour-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(14,22,44,.62);outline:3px solid var(--red);outline-offset:3px;pointer-events:none;transition:left .4s cubic-bezier(.4,0,.2,1),top .4s cubic-bezier(.4,0,.2,1),width .4s cubic-bezier(.4,0,.2,1),height .4s cubic-bezier(.4,0,.2,1);animation:spotPulse 1.6s ease-in-out infinite}
+.tour-spot.center{outline-color:transparent;animation:none}
+.tour-pop{position:fixed;width:min(350px,calc(100vw - 24px));background:#fff;border-radius:14px;border-top:5px solid var(--red);padding:16px 18px 14px;box-shadow:0 20px 60px rgba(10,18,40,.4);transition:left .4s cubic-bezier(.4,0,.2,1),top .4s cubic-bezier(.4,0,.2,1)}
+.tour-pop.pop{animation:popIn .3s ease}
+.tour-step{font-size:11px;font-weight:800;color:var(--red);letter-spacing:.07em}
+.tour-pop h3{margin:5px 0 6px;font-size:17px;color:var(--navy);line-height:1.3}
+.tour-pop p{margin:0 0 14px;font-size:13.5px;color:#4A5468;line-height:1.55}
+.tour-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;row-gap:10px}
+.tour-dots{display:flex;gap:5px;align-items:center}
+.tour-dots i{width:7px;height:7px;border-radius:99px;background:#D8DDE9;transition:.25s}
+.tour-dots i.on{background:var(--red);width:20px}
+.tour-actions{display:flex;gap:6px;align-items:center}
+.tour-actions .btn{padding:8px 14px;font-size:13px;white-space:nowrap}
+.tour-skip{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;padding:6px 4px}
+.nudge{animation:nudge 1.5s ease-out infinite}
+.upload.nudge{border-color:var(--red);background:var(--red-soft)}
+.field input.nudge{border-color:var(--red)}
+@keyframes nudge{0%{box-shadow:0 0 0 0 rgba(230,0,18,.5)}70%{box-shadow:0 0 0 14px rgba(230,0,18,0)}100%{box-shadow:0 0 0 0 rgba(230,0,18,0)}}
+@keyframes spotPulse{0%,100%{outline-offset:3px}50%{outline-offset:7px}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:var(--green)}.toast.err{background:var(--red)}
+
+/* ---------- Responsif ---------- */
+@media(max-width:860px){
+  header{padding:14px 16px}
+  main{padding:0 14px 36px;margin-top:16px}
+  .layout,.single-grid{grid-template-columns:1fr}
+  .template-menu{grid-template-columns:1fr}
+  .mapping{grid-template-columns:1fr}
+  .process-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .process-node:not(:last-child)::after{display:none}
+  .panel{padding:17px}
+  .modebar{display:grid;grid-template-columns:1fr 1fr;width:100%}
+}
+@media(max-width:420px){.field input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.nudge,.tour-spot,.tour-pop.pop,.process-node.active .num{animation:none}.tour-spot,.tour-pop,.process-node,.template-card{transition:none}}
+@media print{body{background:#fff}}
+/* ---------- Mode gelap (aktif dari GuestHub) ---------- */
+html[data-theme=dark]{color-scheme:dark;--bg:#0E1424;--card:#172038;--ink:#E8ECF6;--muted:#9AA5BD;--line:#2B3556;--navy:#EEF1FA;
+  --red-soft:#3A1A24;--red-line:#6B2A38;--blue-soft:#1B2A4D;--green-soft:#15352B;--amber-soft:#3A3217;--sh:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.3)}
+html[data-theme=dark] header,html[data-theme=dark] .template-card,html[data-theme=dark] .modebar,html[data-theme=dark] .process-guide,html[data-theme=dark] .panel,html[data-theme=dark] .queue,html[data-theme=dark] .queue li,html[data-theme=dark] .tour-pop,html[data-theme=dark] .queue .qb{background:var(--card)}
+html[data-theme=dark] .template-card.active{background:#2A1B2A}
+html[data-theme=dark] .upload{background:#241C2C}
+html[data-theme=dark] .upload:hover{background:var(--red-soft)}
+html[data-theme=dark] .field select,html[data-theme=dark] .field input{background:#0F1730;border-color:#33406A;color:var(--ink)}
+html[data-theme=dark] .ghost,html[data-theme=dark] .secondary{background:transparent}
+html[data-theme=dark] .ghost{color:var(--ink)}
+html[data-theme=dark] .ghost:hover,html[data-theme=dark] .queue .qb:hover{background:#222D4A}
+html[data-theme=dark] .process-node{background:#111A31;color:#8F9BB5}
+html[data-theme=dark] .process-node .num{background:#2A3556;color:#B8C1D6}
+html[data-theme=dark] .process-node.active{background:var(--red-soft);color:#FFB3BC}
+html[data-theme=dark] .process-node.done{background:var(--green-soft);color:#7FE0A3}
+html[data-theme=dark] .preview{background:#111A31}
+html[data-theme=dark] th{background:#1D2745;color:#A9B3CB}
+html[data-theme=dark] td,html[data-theme=dark] th,html[data-theme=dark] .queue li{border-color:#27314F}
+html[data-theme=dark] tr.error{background:#2E1822}
+html[data-theme=dark] .stat b{color:var(--ink)}
+html[data-theme=dark] .notice{color:#B9C3DA}html[data-theme=dark] .notice strong{color:#8DB3FF}
+html[data-theme=dark] .tour-pop p{color:#B9C3DA}
+html[data-theme=dark] .privacy{color:#9DBBFF}
+html[data-theme=dark] .modebtn:hover{background:var(--red-soft)}
+html[data-theme=dark] .queue-head{background:#1D2745;color:var(--ink)}
+html[data-theme=dark] .logo::after{border-color:var(--card)}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">N</div><div><h1>NAME DESK</h1><p>Buat name desk dari Excel atau isi satu nama secara manual.</p></div></div>
+  <div class="hdr-right"><span class="privacy" style="position:static">🔒 Diproses di perangkat Anda</span><button class="tour-btn" id="tourBtn" type="button">❓ Panduan</button></div>
+</header>
+<main>
+<nav class="template-menu" aria-label="Pilih jenis name desk">
+  <button class="template-card active" type="button" data-template="large"><span class="template-icon">🪪</span><span><strong>Desk Name Visitor Besar</strong><small>27,53 × 13,9 cm</small></span></button>
+  <button class="template-card" type="button" data-template="small"><span class="template-icon">🏷️</span><span><strong>Desk Name Visitor Kecil</strong><small>13 × 11 cm</small></span></button>
+  <button class="template-card" type="button" data-template="food"><span class="template-icon">🍽️</span><span><strong>Desk Name Makanan &amp; Minuman</strong><small>8,5 × 11 cm</small></span></button>
+</nav>
+<nav class="modebar" aria-label="Pilih cara membuat name desk">
+  <button class="modebtn active" id="excelMode" type="button">📊 Dari Excel</button>
+  <button class="modebtn" id="singleMode" type="button">✍️ Buat Satu Name Desk</button>
+</nav>
+
+<section class="process-guide" id="processGuide" aria-label="Alur proses penggunaan">
+  <div class="process-heading"><strong>🧭 Alur proses penggunaan</strong><span id="processModeLabel">Mode Excel</span></div>
+  <div class="process-track" id="processTrack"></div>
+  <p class="process-caption" id="processCaption" aria-live="polite"></p>
+</section>
+
+<div class="layout">
+<section class="panel" id="excelPanel">
+  <h2>Mulai dari file Excel</h2>
+  <p class="sub">Unggah Excel dengan kolom No, Nama, Jabatan, dan Nama perusahaan. Kolom nama, jabatan, dan perusahaan akan dikenali otomatis.</p>
+  <label class="upload" for="file"><div class="ico">📄</div><strong id="fileTitle">Pilih file Excel Anda</strong><small>Format .xlsx, .xls, atau .csv · Maksimal 10 MB</small></label>
+  <input id="file" type="file" accept=".xlsx,.xls,.csv">
+  <div class="actions"><button class="btn secondary" id="sample" type="button">Unduh contoh Excel</button><button class="btn ghost" id="clear" type="button">Reset</button></div>
+
+  <div id="mappingArea" hidden>
+    <div class="mapping">
+      <div class="field"><label for="colName">Kolom nama *</label><select id="colName"></select></div>
+      <div class="field"><label for="colRole">Kolom jabatan</label><select id="colRole"></select></div>
+      <div class="field"><label for="colCompany">Kolom perusahaan</label><select id="colCompany"></select></div>
+    </div>
+    <div class="notice">Format contoh: <strong>No | Nama | Jabatan | Nama perusahaan</strong>. Kolom No hanya sebagai nomor urut; data kosong pada kolom nama tidak akan dibuat menjadi PDF.</div>
+  </div>
+
+  <div id="reviewArea" hidden>
+    <div class="stats"><div class="stat"><b id="total">0</b><span>Total baris</span></div><div class="stat"><b id="valid">0</b><span>Siap dicetak</span></div><div class="stat"><b id="issues">0</b><span>Perlu diperiksa</span></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="font-size:15px;margin:0">Review data</h2><p class="sub" style="margin:2px 0 0">Periksa tanda pada setiap baris sebelum mencetak.</p></div><button class="btn ghost" id="toggleIssues" type="button">Lihat bermasalah</button></div>
+    <div class="tablewrap"><table><thead><tr><th>Baris Excel</th><th>Nama</th><th>Jabatan</th><th>Perusahaan</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="actions"><button class="btn primary" id="download" type="button" disabled>⬇ Download PDF</button></div>
+    <p class="hint" id="excelHint"></p>
+  </div>
+</section>
+
+<section class="panel single-panel" id="singlePanel" hidden>
+  <div class="single-grid">
+    <div>
+      <h2 id="singleHeading">Buat satu name desk</h2>
+      <p class="sub">Isi data di bawah ini, lihat pratinjau langsung, lalu unduh PDF. Butuh lebih dari satu? Klik “Tambah ke daftar” dan semuanya akan masuk satu PDF.</p>
+      <div class="single-fields">
+        <div class="field"><label for="oneName" id="nameLabel">Nama *</label><input id="oneName" type="text" maxlength="100" placeholder="Contoh: Andi Pratama" autocomplete="off"></div>
+        <div class="field"><label for="oneRole" id="roleLabel">Jabatan</label><input id="oneRole" type="text" maxlength="100" placeholder="Contoh: Supervisor"></div>
+        <div class="field"><label for="oneCompany" id="companyLabel">Nama perusahaan</label><input id="oneCompany" type="text" maxlength="100" placeholder="Contoh: PT Contoh Sejahtera"></div>
+        <div class="field field-qty"><label for="oneQty">Jumlah salinan</label><input id="oneQty" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="oneAdd" type="button">➕ Tambah ke daftar</button>
+        <button class="btn primary" id="oneDownload" type="button">⬇ Download PDF</button>
+        <button class="btn ghost" id="oneReset" type="button">Reset form</button>
+      </div>
+      <div class="queue" id="queueBox" hidden>
+        <div class="queue-head"><strong id="queueTitle">Daftar name desk</strong><button class="tour-skip" id="queueClear" type="button">Kosongkan daftar</button></div>
+        <ul id="queueList"></ul>
+      </div>
+      <p class="hint" id="singleHint"></p>
+      <div class="notice"><strong>Catatan:</strong> Nama wajib diisi. Teks panjang akan menyesuaikan ukuran agar tetap berada di dalam area name desk.</div>
+    </div>
+    <div>
+      <h2>Pratinjau langsung</h2>
+      <p class="sub">Perubahan pada isian akan langsung terlihat di sini.</p>
+      <div class="preview">
+        <div class="paper"><div class="desk" id="singleDeskPreview"></div></div>
+        <p class="previewnote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<aside class="panel" id="excelPreview">
+  <h2>Pratinjau layout</h2>
+  <p class="sub">Contoh tampilan name desk pada kertas A4 landscape.</p>
+  <div class="preview">
+    <div class="paper"><div class="desk" id="excelDeskPreview"></div></div>
+    <p class="previewnote"></p>
+  </div>
+  <div class="notice"><strong>Tips:</strong> Gunakan kertas A4 landscape. Cetak pada skala 100% / Actual Size dan nonaktifkan opsi “Fit to page” agar ukuran fisik tetap akurat.</div>
+</aside>
+</div>
+<footer>NAME DESK · File Anda tidak diunggah ke server · <b>By Indra Setiawan</b> · PGA &amp; SHE Dept</footer>
+</main>
+<div class="tour-root" id="tourRoot">
+  <div class="tour-spot center" id="tourSpot"></div>
+  <div class="tour-pop" id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-step" id="tourStep"></div>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tour-foot">
+      <div class="tour-dots" id="tourDots"></div>
+      <div class="tour-actions">
+        <button class="tour-skip" id="tourSkip" type="button">Lewati</button>
+        <button class="btn ghost" id="tourBack" type="button">← Kembali</button>
+        <button class="btn primary" id="tourNext" type="button">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+
+/* ---------- Library loader (beberapa sumber cadangan) ---------- */
+const LIBS={
+  xlsx:{check:()=>window.XLSX,urls:[
+    'xlsxmini.js',
+    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+    'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js']},
+  jspdf:{check:()=>window.jspdf&&window.jspdf.jsPDF,urls:[
+    'pdfmini.js',
+    'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+    'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js']}
+};
+const pending={};
+function need(name){
+  const lib=LIBS[name];
+  if(lib.check())return Promise.resolve();
+  if(pending[name])return pending[name];
+  pending[name]=new Promise((resolve,reject)=>{
+    let i=0;
+    (function next(){
+      if(lib.check())return resolve();
+      if(i>=lib.urls.length){delete pending[name];return reject(new Error('Library '+(name==='jspdf'?'PDF':'Excel')+' tidak dapat dimuat. Periksa koneksi internet lalu coba lagi.'))}
+      const s=document.createElement('script');
+      s.src=lib.urls[i++];s.onload=()=>lib.check()?resolve():next();s.onerror=()=>{s.remove();next()};
+      document.head.append(s);
+    })();
+  });
+  return pending[name];
+}
+need('jspdf').catch(()=>{});need('xlsx').catch(()=>{});
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg,type=''){
+  const t=$('toast');t.textContent=msg;t.className='toast show '+type;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='toast',type==='err'?6000:3200);
+}
+
+/* ---------- State & templates ---------- */
+let sourceRows=[],headers=[],records=[],showAll=true;
+let currentTemplate='large';
+const templates={
+  large:{w:275.3,h:139,dim:'27,53 × 13,9 cm',perPage:1,nameFs:72,coFs:32,label:'Desk Name Visitor Besar',name:'Nama',role:'Jabatan',company:'Nama perusahaan'},
+  small:{w:130,h:110,dim:'13 × 11 cm',perPage:2,nameFs:36,coFs:24,label:'Desk Name Visitor Kecil',name:'Nama',role:'Jabatan',company:'Nama perusahaan'},
+  food:{w:85,h:110,dim:'8,5 × 11 cm',perPage:3,nameFs:25,coFs:0,label:'Desk Name Makanan & Minuman',name:'Nama makanan / minuman',role:'Keterangan',company:'Nama acara / perusahaan'}
+};
+const norm=s=>String(s??'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+const aliases={no:['no','nomor','number','nourut','nomorurut'],name:['nama','name','namakaryawan','namapegawai','namalengkap','fullname','employee'],role:['jabatan','position','jobtitle','title','pekerjaan'],company:['perusahaan','company','namaperusahaan','organization','organisasi']};
+const safe=v=>String(v??'').trim();
+const escapeHtml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guess=(list,type)=>list.findIndex(h=>aliases[type].includes(norm(h)));
+const lineOf=r=>currentTemplate==='food'?'':[r.role,r.company].filter(Boolean).join(' - ');
+
+/* ---------- Flow guide ---------- */
+let activeFlowMode='excel',activeFlowStage=1;
+const flowCopy={
+  excel:[['Upload Excel','Pilih file Excel yang berisi data nama.','Pilih file data'],['Atur kolom','Pastikan kolom Nama, Jabatan, dan Perusahaan sudah sesuai.','Cocokkan judul kolom'],['Review data','Periksa baris yang ditandai abnormal dan perbaiki file bila perlu.','Periksa data abnormal'],['Download PDF','Unduh PDF, cetak dengan skala 100%, lalu lipat pada garis tengah.','Simpan dan cetak']],
+  single:[['Pilih template','Pilih ukuran Visitor Besar, Visitor Kecil, atau Makanan & Minuman.','Pilih ukuran desk'],['Isi nama','Masukkan nama atau teks makanan/minuman. Ingin lebih dari satu? Klik “Tambah ke daftar”.','Masukkan teks'],['Lihat pratinjau','Periksa tampilan dan pastikan teks sudah benar.','Cek hasil tampilan'],['Download PDF','Unduh PDF, cetak dengan skala 100%, lalu lipat pada garis tengah.','Simpan dan cetak']]
+};
+function renderFlow(mode=activeFlowMode,stage=activeFlowStage){
+  activeFlowMode=mode;activeFlowStage=Math.max(1,Math.min(4,stage));
+  const data=flowCopy[mode];
+  $('processModeLabel').textContent=mode==='excel'?'Mode Excel':'Mode satuan';
+  $('processTrack').innerHTML=data.map((it,i)=>{
+    const n=i+1,cls=n<activeFlowStage?'done':n===activeFlowStage?'active':'';
+    return `<div class="process-node ${cls}"><span class="num">${n<activeFlowStage?'✓':n}</span><b>${it[0]}</b><small>${it[2]}</small></div>`;
+  }).join('');
+  $('processCaption').textContent=`Langkah ${activeFlowStage}: ${data[activeFlowStage-1][1]}`;
+  updateNudge();
+}
+/* Petunjuk berkedip: menandai elemen yang sebaiknya diklik/diisi berikutnya */
+function updateNudge(){
+  document.querySelectorAll('.nudge').forEach(e=>e.classList.remove('nudge'));
+  let target=null;
+  if(activeFlowMode==='excel'){
+    if(activeFlowStage===1)target=document.querySelector('#excelPanel .upload');
+    else if(activeFlowStage===3&&!$('download').disabled)target=$('download');
+  }else{
+    if(activeFlowStage===1)target=$('oneName');
+    else if(activeFlowStage===3)target=$('oneDownload');
+  }
+  if(target)target.classList.add('nudge');
+}
+const setStep=n=>renderFlow('excel',n===1?1:n===2?3:4);
+
+/* ---------- Desk preview ---------- */
+function deskHalf(name,line,top){
+  const co=currentTemplate==='food'?'':`<div class="company"><span class="t">${escapeHtml(line)}</span></div>`;
+  return `<div class="half${top?' top':''}"><div class="name"><span class="t">${escapeHtml(name)}</span></div>${co}</div>`;
+}
+function fitDesk(el){
+  requestAnimationFrame(()=>el.querySelectorAll('.name,.company').forEach(b=>{
+    const t=b.querySelector('.t');if(!t)return;
+    b.style.fontSize='';
+    if(!b.clientWidth)return;
+    let fs=parseFloat(getComputedStyle(b).fontSize);const max=b.clientWidth*.92;
+    while(t.offsetWidth>max&&fs>5){fs-=.5;b.style.fontSize=fs+'px'}
+  }));
+}
+function renderDesk(el,name,line){el.innerHTML=deskHalf(name,line,true)+deskHalf(name,line,false);fitDesk(el)}
+function updateSinglePreview(){
+  const name=safe($('oneName').value),role=safe($('oneRole').value),company=safe($('oneCompany').value);
+  renderDesk($('singleDeskPreview'),name||'Nama',lineOf({role,company})||'Jabatan - Nama perusahaan');
+  if(!$('singlePanel').hidden)renderFlow('single',(name||queue.length)?3:1);
+  updateDownloadLabel();
+}
+function updateExcelPreview(){
+  const r=records.find(x=>x.name);
+  renderDesk($('excelDeskPreview'),r?r.name:'Nama',r?(lineOf(r)||'—'):'Jabatan - Nama perusahaan');
+}
+function refreshPreviews(){updateSinglePreview();updateExcelPreview()}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refreshPreviews,120)});
+
+/* ---------- Excel reading ---------- */
+async function readFile(file){
+  if(!file)return;
+  if(file.size>10*1024*1024){toast('Ukuran file melebihi 10 MB.','err');return}
+  $('fileTitle').textContent=file.name;
+  try{
+    await need('xlsx');
+    const buf=await file.arrayBuffer();
+    const wb=XLSX.readAsync?await XLSX.readAsync(buf):XLSX.read(buf,{type:'array'});
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    const data=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
+    if(!data.length||data.length<2)throw Error('File belum memiliki baris data.');
+    headers=data[0].map((v,i)=>safe(v)||`Kolom ${i+1}`);
+    sourceRows=data.slice(1).map((r,i)=>({r,row:i+2})).filter(o=>o.r.some(v=>safe(v)));
+    if(!sourceRows.length)throw Error('Tidak ada data setelah judul kolom.');
+    if(sourceRows.length>500)throw Error('Maksimal 500 baris data per file.');
+    ['colName','colRole','colCompany'].forEach(id=>{const s=$(id);s.innerHTML='';headers.forEach((h,i)=>{const o=document.createElement('option');o.value=i;o.textContent=h;s.append(o)})});
+    const a=guess(headers,'name'),b=guess(headers,'role'),c=guess(headers,'company');
+    $('colName').value=a>=0?a:0;$('colRole').value=b>=0?b:Math.min(1,headers.length-1);$('colCompany').value=c>=0?c:Math.min(2,headers.length-1);
+    $('mappingArea').hidden=false;$('reviewArea').hidden=false;buildReview();
+  }catch(err){
+    console.error(err);toast(err.message||'File tidak dapat dibaca.','err');$('fileTitle').textContent='Pilih file Excel Anda';
+  }
+}
+function buildReview(){
+  const ni=+$('colName').value,ri=+$('colRole').value,ci=+$('colCompany').value;
+  records=sourceRows.map(o=>{
+    const name=safe(o.r[ni]),role=safe(o.r[ri]),company=safe(o.r[ci]),issues=[];
+    if(!name)issues.push('Nama kosong');
+    if(name.length>70)issues.push('Nama terlalu panjang');
+    if(role.length>90)issues.push('Jabatan terlalu panjang');
+    if(company.length>90)issues.push('Perusahaan terlalu panjang');
+    return {excelRow:o.row,name,role,company,issues};
+  });
+  const bad=records.filter(x=>x.issues.length).length;
+  $('total').textContent=records.length;$('valid').textContent=records.length-bad;$('issues').textContent=bad;
+  renderRows();
+  $('download').disabled=records.every(x=>!x.name);
+  $('download').textContent=bad?'⬇ Download PDF (baris valid)':'⬇ Download PDF';
+  setStep(2);updateExcelPreview();
+}
+function renderRows(){
+  const list=showAll?records:records.filter(x=>x.issues.length);
+  $('rows').innerHTML='';
+  list.forEach(r=>{
+    const tr=document.createElement('tr');if(r.issues.length)tr.className='error';
+    [r.excelRow,r.name||'—',r.role||'—',r.company||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+    const td=document.createElement('td'),sp=document.createElement('span');
+    sp.className='pill '+(r.issues.length?'err':'ok');sp.textContent=r.issues.length?r.issues.join(', '):'Siap';td.append(sp);tr.append(td);$('rows').append(tr);
+  });
+  if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Tidak ada baris bermasalah.';tr.append(td);$('rows').append(tr)}
+}
+['colName','colRole','colCompany'].forEach(id=>$(id).addEventListener('change',buildReview));
+$('toggleIssues').addEventListener('click',()=>{showAll=!showAll;$('toggleIssues').textContent=showAll?'Lihat bermasalah':'Lihat semua baris';renderRows()});
+$('file').addEventListener('change',e=>readFile(e.target.files[0]));
+$('clear').addEventListener('click',()=>{
+  sourceRows=[];records=[];headers=[];$('file').value='';$('fileTitle').textContent='Pilih file Excel Anda';
+  $('mappingArea').hidden=true;$('reviewArea').hidden=true;setStep(1);updateExcelPreview();
+});
+
+/* ---------- Download helpers ---------- */
+function saveBlob(blob,filename){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.append(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},2000);
+}
+$('sample').addEventListener('click',async()=>{
+  const data=[['No','Nama','Jabatan','Nama perusahaan'],[1,'Andi Pratama','Staff Produksi','PT Contoh Sejahtera'],[2,'Siti Rahmawati','Supervisor','PT Contoh Sejahtera'],[3,'Budi Santoso','Manager','PT Contoh Sejahtera']];
+  try{
+    await need('xlsx');
+    const ws=XLSX.utils.aoa_to_sheet(data),wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'Data Name Desk');
+    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    saveBlob(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Contoh-Excel-NAME-DESK.xlsx');
+  }catch(e){
+    // Cadangan: CSV jika library Excel tidak termuat
+    const csv='﻿'+data.map(r=>r.join(',')).join('\r\n');
+    saveBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'Contoh-Excel-NAME-DESK.csv');
+    toast('Library Excel tidak termuat, contoh diunduh sebagai CSV.');
+  }
+});
+
+/* ---------- PDF drawing ---------- */
+function drawCentered(doc,text,x,y,w,h,fontSize,angle=0){
+  text=safe(text)||' ';
+  const maxW=w-12;let size=fontSize;
+  doc.setFont('helvetica','bold');/* Helvetica = Arial Bold pada PDF */doc.setTextColor(0,0,0);doc.setFontSize(size);
+  while(size>5&&doc.getTextWidth(text)>maxW){size-=.5;doc.setFontSize(size)}
+  const textW=doc.getTextWidth(text),cx=x+w/2,cy=y+h/2;
+  const baseline=(size*25.4/72)*0.22;
+  if(angle===180)doc.text(text,cx+textW/2,cy-baseline,{align:'left',angle:180});
+  else doc.text(text,cx,cy+baseline,{align:'center'});
+}
+async function makePdf(list,filename){
+  if(!list.length){toast('Belum ada data nama untuk dibuat PDF.','err');return false}
+  try{
+    await need('jspdf');
+    const {jsPDF}=window.jspdf;
+    const T=templates[currentTemplate],pageW=297,pageH=210,baseW=T.w,baseH=T.h,perPage=T.perPage;
+    const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+    const placements=currentTemplate==='small'?[{x:10,y:0},{x:157,y:0}]:currentTemplate==='food'?[{x:10,y:0},{x:106,y:0},{x:202,y:0}]:[{x:0,y:0}];
+    const food=currentTemplate==='food';
+    function renderCard(r,x,y,scale){
+      const cardW=baseW*scale,cardH=baseH*scale,half=cardH/2,cBand=half*0.45,nBand=half*0.55,line=lineOf(r)||' ';
+      doc.setDrawColor(0);doc.setLineWidth(.35);doc.setFillColor(255,255,255);doc.rect(x,y,cardW,cardH,'F');
+      doc.line(x,y+half,x+cardW,y+half);
+      doc.setLineWidth(.12);doc.setLineDashPattern([1,1],0);doc.line(x,y+cardH,x+cardW,y+cardH);doc.setLineDashPattern([],0);doc.setLineWidth(.35);
+      if(food){
+        drawCentered(doc,r.name,x,y,cardW,half,T.nameFs*scale,180);
+        drawCentered(doc,r.name,x,y+half,cardW,half,T.nameFs*scale);
+      }else{
+        doc.line(x,y+cBand,x+cardW,y+cBand);doc.line(x,y+cardH-cBand,x+cardW,y+cardH-cBand);
+        drawCentered(doc,line,x,y,cardW,cBand,T.coFs*scale,180);
+        drawCentered(doc,r.name,x,y+cBand,cardW,nBand,T.nameFs*scale,180);
+        drawCentered(doc,r.name,x,y+half,cardW,nBand,T.nameFs*scale);
+        drawCentered(doc,line,x,y+cardH-cBand,cardW,cBand,T.coFs*scale);
+      }
+    }
+    list.forEach((r,i)=>{
+      if(i%perPage===0&&i>0)doc.addPage('a4','landscape');
+      let x,y,scale=1;
+      if(currentTemplate==='large'){
+        scale=Math.min(1,(pageW-8)/baseW,(pageH-8)/baseH);x=(pageW-baseW*scale)/2;y=0;
+      }else{
+        const p=placements[i%perPage];x=p.x;y=p.y;
+        scale=Math.min(1,(pageW-20)/(currentTemplate==='small'?2*baseW+17:3*baseW+12),(pageH-20)/baseH);
+      }
+      renderCard(r,x,y,scale);
+    });
+    saveBlob(doc.output('blob'),filename);
+    toast(`PDF berhasil dibuat (${list.length} name desk).`,'ok');
+    try{ if(window.parent!==window) window.parent.postMessage({ghub:'namedesk-done'},'*'); }catch(e){}
+    return true;
+  }catch(err){
+    console.error(err);toast('Gagal membuat PDF: '+(err&&err.message||err),'err');return false;
+  }
+}
+async function withBusy(btn,fn){
+  const label=btn.textContent;btn.disabled=true;btn.textContent='⏳ Membuat PDF…';
+  try{return await fn()}finally{btn.textContent=label;btn.disabled=false}
+}
+
+$('download').addEventListener('click',async()=>{
+  const ok=await withBusy($('download'),()=>makePdf(records.filter(r=>r.name),'NAME-DESK-A4.pdf'));
+  if(ok)setStep(3);
+});
+/* ---------- Daftar name desk (mode satuan) ---------- */
+let queue=[];
+const MAX_TOTAL=500;
+function readForm(){
+  const name=safe($('oneName').value);if(!name)return null;
+  let qty=parseInt($('oneQty').value,10);if(!(qty>=1))qty=1;qty=Math.min(qty,50);
+  return {name,role:safe($('oneRole').value),company:safe($('oneCompany').value),qty};
+}
+function clearForm(){
+  ['oneName','oneRole','oneCompany'].forEach(id=>$(id).value='');$('oneQty').value=1;updateSinglePreview();
+}
+function singleTotal(){const cur=readForm();return queue.reduce((a,q)=>a+q.qty,0)+(cur?cur.qty:0)}
+function updateDownloadLabel(){
+  const btn=$('oneDownload');if(btn.disabled)return;
+  const n=singleTotal();btn.textContent=n>1?`⬇ Download PDF (${n} name desk)`:'⬇ Download PDF';
+}
+function renderQueue(){
+  const ul=$('queueList');ul.innerHTML='';$('queueBox').hidden=!queue.length;
+  queue.forEach((q,i)=>{
+    const li=document.createElement('li');li.dataset.i=i;
+    li.innerHTML='<span class="qn"></span><span class="qt"><b></b><small></small></span><span class="qq" hidden></span><button class="qb" data-act="edit" type="button" title="Edit">✎</button><button class="qb" data-act="del" type="button" title="Hapus">🗑</button>';
+    li.querySelector('.qn').textContent=i+1;li.querySelector('b').textContent=q.name;
+    li.querySelector('small').textContent=lineOf(q)||'(tanpa jabatan / perusahaan)';
+    const qq=li.querySelector('.qq');if(q.qty>1){qq.hidden=false;qq.textContent='×'+q.qty}
+    ul.append(li);
+  });
+  $('queueTitle').textContent=`Daftar name desk (${queue.length})`;
+  if(!$('singlePanel').hidden)renderFlow('single',(safe($('oneName').value)||queue.length)?3:1);
+  updateDownloadLabel();
+}
+$('oneAdd').addEventListener('click',()=>{
+  const e=readForm();
+  if(!e){toast('Nama wajib diisi sebelum ditambahkan ke daftar.','err');$('oneName').focus();return}
+  if(singleTotal()>MAX_TOTAL){toast(`Maksimal ${MAX_TOTAL} name desk per PDF.`,'err');return}
+  queue.push(e);clearForm();renderQueue();$('oneName').focus();
+  toast(`Ditambahkan: ${e.name} (total ${queue.length} di daftar)`,'ok');
+});
+$('queueList').addEventListener('click',ev=>{
+  const b=ev.target.closest('.qb');if(!b)return;
+  const i=+b.closest('li').dataset.i,q=queue[i];if(!q)return;
+  if(b.dataset.act==='del'){queue.splice(i,1);renderQueue();return}
+  // edit: data form saat ini (jika ada) dipindah ke daftar agar tidak hilang
+  const cur=readForm();queue.splice(i,1);if(cur)queue.push(cur);
+  $('oneName').value=q.name;$('oneRole').value=q.role;$('oneCompany').value=q.company;$('oneQty').value=q.qty;
+  renderQueue();updateSinglePreview();$('oneName').focus();
+});
+$('queueClear').addEventListener('click',()=>{queue=[];renderQueue()});
+$('oneQty').addEventListener('input',updateDownloadLabel);
+
+$('oneDownload').addEventListener('click',async()=>{
+  const cur=readForm(),entries=queue.slice();if(cur)entries.push(cur);
+  if(!entries.length){toast('Nama wajib diisi sebelum membuat PDF.','err');$('oneName').focus();return}
+  const list=[];
+  entries.forEach(e=>{for(let k=0;k<e.qty;k++)list.push({excelRow:0,name:e.name,role:e.role,company:e.company,issues:[]})});
+  if(list.length>MAX_TOTAL){toast(`Maksimal ${MAX_TOTAL} name desk per PDF.`,'err');return}
+  const fname=list.length===1?'NAME-DESK-'+(list[0].name.replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40)||'A4')+'.pdf':`NAME-DESK-${list.length}-name-desk.pdf`;
+  const ok=await withBusy($('oneDownload'),()=>makePdf(list,fname));
+  if(ok)renderFlow('single',4);
+  updateDownloadLabel();
+});
+
+/* ---------- Template & mode ---------- */
+function setTemplate(key){
+  currentTemplate=key;const t=templates[key];
+  document.querySelectorAll('.template-card').forEach(b=>b.classList.toggle('active',b.dataset.template===key));
+  const mm=25.4/72;
+  ['singleDeskPreview','excelDeskPreview'].forEach(id=>{
+    const el=$(id);
+    el.style.setProperty('--r',(t.w/t.h).toFixed(4));
+    el.style.setProperty('--name-fs',(t.nameFs*mm/t.w*100).toFixed(2)+'cqw');
+    el.style.setProperty('--co-fs',(t.coFs*mm/t.w*100).toFixed(2)+'cqw');
+    el.style.setProperty('--mark-fs',(12*mm/t.w*100).toFixed(2)+'cqw');
+    el.classList.toggle('food-template',key==='food');
+  });
+  document.querySelectorAll('#singlePanel .single-fields .field').forEach((el,i)=>{if(i>0&&i<3)el.hidden=key==='food'});
+  document.querySelectorAll('#mappingArea .field').forEach((el,i)=>{if(i>0)el.hidden=key==='food'});
+  $('nameLabel').textContent=t.name+' *';$('roleLabel').textContent=t.role;$('companyLabel').textContent=t.company;
+  $('singleHeading').textContent=t.label;
+  document.querySelectorAll('.previewnote').forEach(el=>{el.textContent=`Ukuran ${t.dim}. Panel atas terbalik 180° agar terbaca setelah dilipat.`});
+  const hint=`${t.perPage===1?'Setiap data dibuat pada satu halaman':t.perPage+' name desk per halaman'} A4 landscape. Ukuran ${t.label}: ${t.dim}.`;
+  $('excelHint').textContent=hint;$('singleHint').textContent=hint;
+  refreshPreviews();
+}
+document.querySelectorAll('.template-card').forEach(b=>b.addEventListener('click',()=>setTemplate(b.dataset.template)));
+
+function setMode(mode){
+  const single=mode==='single';
+  $('excelPanel').hidden=single;$('excelPreview').hidden=single;$('singlePanel').hidden=!single;
+  $('excelMode').classList.toggle('active',!single);$('singleMode').classList.toggle('active',single);
+  if(single)renderFlow('single',(safe($('oneName').value)||queue.length)?3:1);
+  else renderFlow('excel',records.length?3:1);
+  refreshPreviews();
+}
+$('excelMode').addEventListener('click',()=>setMode('excel'));
+$('singleMode').addEventListener('click',()=>setMode('single'));
+['oneName','oneRole','oneCompany'].forEach(id=>$(id).addEventListener('input',updateSinglePreview));
+$('oneReset').addEventListener('click',()=>{clearForm();$('oneName').focus()});
+
+/* ---------- Panduan interaktif (bisa dilewati) ---------- */
+const TOUR_KEY='namedesk_tour_v1';
+const tourSeen=()=>{try{return localStorage.getItem(TOUR_KEY)==='1'}catch(e){return false}};
+const tourMark=()=>{try{localStorage.setItem(TOUR_KEY,'1')}catch(e){}};
+const tour={i:0,steps:[],el:null,on:false};
+function tourSteps(){
+  const single=!$('singlePanel').hidden;
+  const steps=[
+    {t:'Selamat datang di NAME DESK 👋',d:'Panduan singkat ini menunjukkan urutan membuat name desk. Anda bisa melewatinya kapan saja, dan membukanya lagi lewat tombol “Panduan”.'},
+    {sel:'.template-menu',t:'Pilih jenis name desk',d:'Mulai dari ukuran: Visitor Besar, Visitor Kecil, atau Makanan & Minuman. Pratinjau dan PDF akan mengikuti pilihan ini.'},
+    {sel:'.modebar',t:'Pilih cara membuat',d:'“Dari Excel” untuk banyak nama sekaligus, atau “Buat Satu Name Desk” untuk mengisi satu nama secara manual.'}
+  ];
+  if(!single){
+    steps.push(
+      {sel:'#excelPanel .upload',t:'Upload file Excel',d:'Klik kotak ini dan pilih file .xlsx, .xls, atau .csv. Kolom Nama, Jabatan, dan Perusahaan akan dikenali otomatis.'},
+      {sel:'#sample',t:'Belum punya file?',d:'Unduh contoh Excel, isi dengan data Anda, lalu upload kembali.'},
+      {sel:'#excelPreview',t:'Pratinjau layout',d:'Di sini terlihat hasil name desk. Bagian atas sengaja terbalik 180° agar terbaca setelah kertas dilipat.'},
+      {sel:'#processGuide',t:'Alur bergerak otomatis',d:'Setiap langkah ditandai ✓ saat selesai. Elemen yang berkedip oranye adalah langkah berikutnya yang perlu Anda lakukan.'}
+    );
+  }else{
+    steps.push(
+      {sel:'#singlePanel .single-fields',t:'Isi data name desk',d:'Nama wajib diisi. Jabatan dan nama perusahaan bersifat opsional. Atur “Jumlah salinan” bila perlu beberapa lembar yang sama.'},
+      {sel:'#oneAdd',t:'Buat lebih dari satu',d:'Klik “Tambah ke daftar” untuk menyimpan nama ini, lalu isi nama berikutnya. Semua nama di daftar akan masuk ke satu PDF.'},
+      {sel:'#singlePanel .preview',t:'Lihat pratinjau langsung',d:'Setiap ketikan langsung tampil di sini, jadi Anda bisa memeriksa tulisan sebelum mencetak.'},
+      {sel:'#oneDownload',t:'Download PDF',d:'Klik untuk mengunduh PDF. Tombol ini berkedip saat nama sudah terisi.'}
+    );
+  }
+  steps.push({t:'Siap mencetak 🖨️',d:'Cetak di kertas A4 landscape dengan skala 100% (Actual Size, tanpa “Fit to page”), lalu lipat pada garis tengah.'});
+  return steps;
+}
+function tourPlace(el){
+  const pop=$('tourPop'),spot=$('tourSpot');tour.el=el;
+  const vw=innerWidth,vh=innerHeight,pw=pop.offsetWidth,ph=pop.offsetHeight,m=14;
+  if(!el){
+    spot.classList.add('center');
+    Object.assign(spot.style,{left:'50%',top:'50%',width:'0px',height:'0px'});
+    pop.style.left=Math.max(8,(vw-pw)/2)+'px';pop.style.top=Math.max(8,(vh-ph)/2)+'px';return;
+  }
+  spot.classList.remove('center');
+  const r=el.getBoundingClientRect(),pad=6;
+  Object.assign(spot.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+  let top;
+  if(r.bottom+pad+m+ph<vh)top=r.bottom+pad+m;
+  else if(r.top-pad-m-ph>0)top=r.top-pad-m-ph;
+  else top=vh-ph-m;
+  const left=Math.min(Math.max(m,r.left+r.width/2-pw/2),vw-pw-m);
+  pop.style.left=left+'px';pop.style.top=Math.max(8,top)+'px';
+}
+function tourShow(i){
+  tour.i=i;const s=tour.steps[i],n=tour.steps.length;
+  const el=s.sel?document.querySelector(s.sel):null,ok=el&&el.offsetParent!==null;
+  $('tourStep').textContent=`LANGKAH ${i+1} DARI ${n}`;
+  $('tourTitle').textContent=s.t;$('tourText').textContent=s.d;
+  $('tourDots').innerHTML=tour.steps.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
+  $('tourBack').style.visibility=i===0?'hidden':'visible';
+  $('tourNext').textContent=i===n-1?'Mulai ✓':'Lanjut →';
+  $('tourSkip').style.display=i===n-1?'none':'';
+  const pop=$('tourPop');pop.classList.remove('pop');void pop.offsetWidth;pop.classList.add('pop');
+  if(ok)el.scrollIntoView({block:'center',behavior:'auto'});
+  requestAnimationFrame(()=>tourPlace(ok?el:null));
+  $('tourNext').focus({preventScroll:true});
+}
+function startTour(){
+  tour.steps=tourSteps();tour.on=true;
+  $('tourRoot').classList.add('on');tourShow(0);
+}
+function endTour(){
+  tour.on=false;$('tourRoot').classList.remove('on');tourMark();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('tourNext').addEventListener('click',()=>{tour.i>=tour.steps.length-1?endTour():tourShow(tour.i+1)});
+$('tourBack').addEventListener('click',()=>{if(tour.i>0)tourShow(tour.i-1)});
+$('tourSkip').addEventListener('click',endTour);
+$('tourBtn').addEventListener('click',startTour);
+document.addEventListener('keydown',e=>{
+  if(!tour.on)return;
+  if(e.key==='Escape')endTour();
+  else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();$('tourNext').click()}
+  else if(e.key==='ArrowLeft')$('tourBack').click();
+});
+window.addEventListener('resize',()=>{if(tour.on)tourPlace(tour.el)});
+window.addEventListener('scroll',()=>{if(tour.on)tourPlace(tour.el)},{passive:true});
+
+renderFlow('excel',1);
+setTemplate('large');
+let handed=false;
+try{ const h=JSON.parse(localStorage.getItem('ghub_handoff')||'null');
+ if(h&&h.target==='namedesk'&&Date.now()-h.ts<600000){ localStorage.removeItem('ghub_handoff'); handed=true;
+  if(h.template&&templates[h.template]) setTemplate(h.template);
+  if((h.guests||[]).length){ setMode('single'); h.guests.forEach(g=>queue.push({name:String(g.name||'').slice(0,100),role:String(g.role||'').slice(0,100),company:String(g.company||'').slice(0,100),qty:1})); renderQueue(); updateSinglePreview(); } } }catch(e){}
+if(!handed&&!tourSeen())setTimeout(startTour,700);
+/* --- keamanan: laporkan skrip / iframe asing yang disisipkan ke halaman --- */
+(function(){
+  if(window.parent===window)return;
+  const OK=/^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com)\//;
+  const rep=(level,title,detail)=>{try{window.parent.postMessage({ghub:'security',level,title,detail,src:'Name Desk'},'*')}catch(e){}};
+  const mo=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nd=>{
+    if(nd.nodeType!==1)return;const tag=nd.tagName;
+    if(tag==='SCRIPT'){ if(nd.src&&OK.test(nd.src))return; if(!nd.src&&!nd.textContent.trim())return;
+      rep('danger','Skrip tidak dikenal disisipkan (Name Desk)',nd.src||'Skrip inline baru'); nd.remove(); }
+    else if(/^(IFRAME|OBJECT|EMBED|FRAME)$/.test(tag)){ rep('danger','Elemen asing disisipkan (Name Desk)',tag); nd.remove(); }
+    else if(tag==='FORM'&&nd.getAttribute('action')){ rep('warn','Formulir dengan tujuan luar terdeteksi',nd.getAttribute('action')); }
+  })));
+  mo.observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('securitypolicyviolation',e=>rep('warn','Pemblokiran keamanan (Name Desk)',(e.violatedDirective||'')+' '+(e.blockedURI||'')));
+})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+(function(){try{var p=localStorage.getItem('ghub_theme')||'auto';var e=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',e);localStorage.setItem('ghub_theme_eff',e)}catch(x){}})();

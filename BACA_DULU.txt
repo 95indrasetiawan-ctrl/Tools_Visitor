@@ -1,0 +1,27 @@
+GUESTHUB v3 — PGA & SHE Dept, by Indra Setiawan
+================================================
+Aplikasi offline (PWA). Semua file sudah lengkap di folder ini — TANPA CDN: pembuat PDF (libs/pdfmini.js)
+dan pembaca Excel (libs/xlsxmini.js) sudah tertanam, jadi Name Desk juga jalan offline sejak pertama dibuka.
+
+PASANG DI GITHUB PAGES
+1. Buat repository baru di GitHub, unggah SEMUA isi folder ini (SEMUA file ada di satu folder datar, tanpa subfolder: seret semua file sekaligus).
+2. Settings -> Pages -> Deploy from a branch -> main / (root). Tunggu 1-2 menit, buka alamat https://<user>.github.io/<repo>/
+3. Buka SEKALI saat online (agar tersimpan di perangkat). Setelah itu bisa offline.
+4. HP: Chrome menu ⋮ -> "Instal aplikasi" / "Tambahkan ke layar utama". iPhone: Safari -> Bagikan -> Tambah ke Layar Utama.
+
+CARA PAKAI
+- Jadwal Visitor -> "Tempel dari Excel": salin blok tabel (Date | Day | CAT. | Guest Name | Company | PIC | Total MP | Timing), tempel, impor.
+- Dashboard -> Buat Videotron / Buat Name Desk: nama tamu hari ini terisi otomatis, bisa diedit/dicentang.
+
+KEAMANAN (lonceng + Pengaturan -> Keamanan)
+- Setiap dibuka, tiap file dibandingkan dengan sidik jari SHA-256 di integrity.json -> peringatan merah di lonceng bila ada yang berubah.
+- Skrip/iframe asing diblokir (CSP) dan dicatat. Data tersimpan divalidasi.
+- Batasan: mendeteksi perubahan, bukan pengganti antivirus; pelaku yang mengubah semua file termasuk integrity.json tidak terdeteksi.
+
+SETELAH MENGUBAH FILE APA PUN
+  python3 build_integrity.py .      (membuat ulang integrity.json)
+  lalu naikkan nama cache di sw.js (guesthub-v7 -> v8) agar HP memperbarui.
+
+CATATAN
+- File .xls lama tidak didukung; simpan sebagai .xlsx / .csv, atau cukup salin-tempel dari Excel.
+- Data jadwal tersimpan di browser tiap perangkat (tidak sinkron antar HP). Gunakan Pengaturan -> Cadangkan.
