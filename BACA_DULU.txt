@@ -1,7 +1,7 @@
-GUESTHUB v3 — PGA & SHE Dept, by Indra Setiawan
+GUESTHUB v6 — PGA & SHE Dept, by Indra Setiawan
 ================================================
-Aplikasi offline (PWA). Semua file sudah lengkap di folder ini — TANPA CDN: pembuat PDF (libs/pdfmini.js)
-dan pembaca Excel (libs/xlsxmini.js) sudah tertanam, jadi Name Desk juga jalan offline sejak pertama dibuka.
+Aplikasi offline (PWA). Semua file sudah lengkap di folder ini — TANPA CDN: pembuat PDF (pdfmini.js)
+dan pembaca Excel (xlsxmini.js) sudah tertanam, jadi Name Desk juga jalan offline sejak pertama dibuka.
 
 PASANG DI GITHUB PAGES
 1. Buat repository baru di GitHub, unggah SEMUA isi folder ini (SEMUA file ada di satu folder datar, tanpa subfolder: seret semua file sekaligus).
@@ -20,8 +20,15 @@ KEAMANAN (lonceng + Pengaturan -> Keamanan)
 
 SETELAH MENGUBAH FILE APA PUN
   python3 build_integrity.py .      (membuat ulang integrity.json)
-  lalu naikkan nama cache di sw.js (guesthub-v7 -> v8) agar HP memperbarui.
+  lalu naikkan nama cache di sw.js (guesthub-v10 -> v11) agar HP memperbarui.
 
 CATATAN
 - File .xls lama tidak didukung; simpan sebagai .xlsx / .csv, atau cukup salin-tempel dari Excel.
 - Data jadwal tersimpan di browser tiap perangkat (tidak sinkron antar HP). Gunakan Pengaturan -> Cadangkan.
+
+DAFTAR FILE YANG DIUNGGAH KE GITHUB (22 file terlihat + .nojekyll, semua di root repo, tanpa folder)
+ Kode aplikasi : index.html, app.js, theme.js, sw.js, manifest.webmanifest, integrity.json, welcome.html, namedesk.html, pdfmini.js, xlsxmini.js
+ Ikon          : icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+ Panduan       : panduan-input-visitor.mp4/.pdf, panduan-name-desk.mp4/.pdf, panduan-videotron.mp4/.pdf  (menu Bantuan)
+ Pendukung     : BACA_DULU.txt, build_integrity.py, .nojekyll
+ Catatan: video/PDF panduan TIDAK ikut pemeriksaan integritas (hanya kode). Setelah mengganti video/PDF tidak perlu membangun ulang integrity.json.

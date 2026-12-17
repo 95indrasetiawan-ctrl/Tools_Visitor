@@ -37,7 +37,7 @@ function seed(){
   [['Hendra Wijaya','Direktur'],['Sari Lestari','Manager'],['Bambang Hartono','GM'],['Dewi Anggraini','Staff']].forEach(p=>add(a1,p[0],p[1],'PT Mitra Industri',true,true));
   [['Satoki Oya','Chief Engineer'],['Budi Santoso','Manager'],['Rina Kartika','Supervisor'],['Agus Pratama','Staff'],['Maya Putri','Staff'],['Doni Saputra','Staff']].forEach((p,i)=>add(a2,p[0],p[1],'PT Sinar Komponen',true,i<4));
   [['Takeshi Mori','Auditor'],['Lina Marlina','Analyst']].forEach(p=>add(a3,p[0],p[1],'Tim Benchmark',true,true));
-  return {user:{name:'Indra Setiawan',dept:'PGA & SHE Dept'},
+  return {user:{name:'Pengguna',dept:'PGA & SHE Dept',named:false},
    agendas:[
     {id:a1,date:t,time:'09:00',end:'11:00',company:'PT Mitra Industri',type:'Meeting Mitra',pic:'Endang',location:'Meeting Room A',status:'Selesai',roomOk:true,demo:true},
     {id:a2,date:t,time:'10:30',end:'12:00',company:'PT Sinar Komponen',type:'Kunjungan Supplier',pic:'Indra',location:'Meeting Room B',status:'Persiapan',roomOk:true,demo:true},
@@ -48,6 +48,7 @@ function sanitize(){
   let fixed=0;
   if(!D||typeof D!=='object')D=seed();
   if(!D.user||typeof D.user!=='object')D.user={name:'Pengguna',dept:''};
+  D.user.name=String(D.user.name||'Pengguna').slice(0,60);D.user.dept=String(D.user.dept||'').slice(0,60);D.user.named=!!D.user.named;
   const S=(v,n)=>String(v==null?'':v).slice(0,n);
   D.agendas=(Array.isArray(D.agendas)?D.agendas:[]).filter(a=>a&&typeof a==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')&&a.id).map(a=>({id:S(a.id,30),date:a.date,time:/^\d{1,2}:\d{2}$/.test(a.time||'')?a.time:'',end:/^\d{1,2}:\d{2}$/.test(a.end||'')?a.end:'',title:S(a.title,300),company:S(a.company,120),type:S(a.type,80),pic:S(a.pic,80),location:S(a.location,80),status:['Terjadwal','Persiapan','Selesai'].includes(a.status)?a.status:'Terjadwal',roomOk:!!a.roomOk,mp:+a.mp>0?Math.min(+a.mp,9999):0,timing:S(a.timing,40),demo:!!a.demo}));
   const ids=new Set(D.agendas.map(a=>a.id));
@@ -150,8 +151,8 @@ function vDash(){
   kpi('g','tv','Videotron Siap',vtN+' <em>/ '+vis.length+'</em>',(vis.length-vtN)+' perlu dibuat')+
   kpi('b','desk','Name Desk Siap',ndN+' <em>/ '+vis.length+'</em>',(vis.length-ndN)+' perlu dibuat')+'</div>'+
   '<div class="two">'+
-  '<div class="card start"><div class="tx"><h3>Buat Welcome Videotron</h3><p>Nama tamu hari ini terisi otomatis, bisa diedit.</p><button class="btn" data-act="newvt">'+ico('plus')+' Buat Videotron</button></div><div class="mk vtw"><div class="vt"><div class="a">WELCOME TO<br>TOYOTA MOTOR<br>MANUFACTURING INDONESIA</div><div class="b"><b>MR. SATOKI OYA</b><i>TMC IMV - CE</i></div></div></div></div>'+
-  '<div class="card start"><div class="tx"><h3>Buat Name Desk</h3><p>Name tent card siap cetak, otomatis jadi PDF.</p><button class="btn o" data-act="newnd">'+ico('plus')+' Buat Name Desk</button></div><div class="mk"><div class="td"><div class="t"><div><b>BUDI SANTOSO</b><i>Guest</i></div></div></div></div></div></div>'+
+  '<div class="card start sv"><div class="tx"><h3>Buat Welcome Videotron</h3><p>Nama tamu hari ini terisi otomatis, bisa diedit.</p><button class="btn" data-act="newvt">'+ico('plus')+' Buat Videotron</button></div><div class="mk vtw"><div class="vt"><div class="a">WELCOME TO<br>TOYOTA MOTOR<br>MANUFACTURING INDONESIA</div><div class="b"><b>MR. SATOKI OYA</b><i>TMC IMV - CE</i></div></div></div></div>'+
+  '<div class="card start sn"><div class="tx"><h3>Buat Name Desk</h3><p>Name tent card siap cetak, otomatis jadi PDF.</p><button class="btn o" data-act="newnd">'+ico('plus')+' Buat Name Desk</button></div><div class="mk"><div class="td"><div class="t"><div><b>BUDI SANTOSO</b><i>Guest</i></div></div></div></div></div></div>'+
   '<div class="card" id="todayCard"><div class="rowh"><h2>Jadwal Kunjungan Hari Ini</h2><button class="btn o sm" data-act="paste">'+ico('up')+' Tempel dari Excel</button><button class="btn o sm" data-act="addag">'+ico('plus')+' Tambah</button></div><div class="tw"><table><thead><tr><th>Waktu</th><th>Perusahaan</th><th>Tamu</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="foot"><button class="link" data-v="jadwal">Lihat semua jadwal →</button></div></div>';
 }
 function kpi(c,i,l,n,s){return '<div class="card kpi"><div class="kic '+c+'">'+ico(i)+'</div><div><small>'+l+'</small><div class="n">'+n+'</div><div class="s">'+s+'</div></div></div>'}
@@ -354,8 +355,10 @@ function secCard(){
   return '<div class="card" style="margin-top:16px"><h2>Keamanan</h2>'+box+(integ.t?'<div class="sub">Terakhir diperiksa: '+tFmt(integ.t)+'</div>':'')+'<div class="bar" style="margin-top:8px"><button class="btn g sm" data-act="chk">Periksa sekarang</button><button class="btn g sm" data-act="secread">Tandai dibaca</button><button class="btn dg sm" data-act="secclear">Hapus riwayat</button></div>'+
   '<div class="seclist">'+(SEC.length?SEC.map(x=>'<div class="row"><b>'+(x.level==='danger'?'🔴 ':x.level==='warn'?'🟠 ':'🔵 ')+esc(x.title)+'</b><span>'+esc(x.detail)+'</span><span>'+esc(x.src)+' • '+tFmt(x.time)+(x.n>1?' • '+x.n+'×':'')+'</span></div>').join(''):'<div class="sub">Belum ada peringatan keamanan.</div>')+'</div></div>';
 }
+const MEDIA=[['panduan-input-visitor','Memasukkan data visitor dari Excel','Salin jadwal dari Excel, tempel di GuestHub.'],['panduan-name-desk','Membuat Name Desk','Dari jadwal sampai PDF siap cetak.'],['panduan-videotron','Membuat Welcome Videotron','Dari jadwal sampai video siap dimasukkan ke flashdisk.']];
 function vHelp(){
   $('view').innerHTML='<div class="pg faq"><h1>Bantuan</h1><p class="lead">Panduan singkat GuestHub — by Indra Setiawan, PGA &amp; SHE Dept.</p>'+
+  '<div class="card vgd"><h2>Panduan video &amp; PDF</h2><p class="sub">Ukuran kecil (sekitar 0,5 MB per file). Klik putar untuk menonton, atau buka PDF-nya.</p><div class="vgrid">'+MEDIA.map(m=>'<div class="vitem"><video controls preload="metadata" playsinline src="'+m[0]+'.mp4#t=3"></video><b>'+m[1]+'</b><span>'+m[2]+'</span><a class="btn o sm" href="'+m[0]+'.pdf" target="_blank" rel="noopener">Buka PDF</a></div>').join('')+'</div><button class="btn g sm" data-act="medoff">Simpan semua untuk offline</button></div>'+
   '<details open><summary>Alur kerja harian (3 langkah)</summary><ol><li><b>Jadwal Visitor</b> → Tempel dari Excel (atau Tambah manual).</li><li>Di Dashboard klik <b>Buat Videotron</b> / <b>Buat Name Desk</b> — nama tamu hari ini terisi otomatis dan bisa Anda ubah.</li><li>Setelah video / PDF jadi, tamu otomatis ditandai ✓.</li></ol></details>'+
   '<details><summary>Format tempel jadwal dari Excel</summary><p>Salin blok tabel (boleh beserta judul kolom): <b>Date | Day | CAT. | Guest Name | Company | PIC | Total MP | Timing</b>. Tanggal kosong ikut baris di atasnya. Timing: <code>09.00 - 13.00</code>, <code>AM</code>, <code>PM</code>, <code>PM 16-17</code>. Format sederhana: <code>Tanggal | Nama event | Mulai | Selesai</code> atau <code>Tanggal | Kode</code>.</p></details>'+
   '<details><summary>SOP menampilkan video di videotron outdoor KRW 1,2</summary><ol><li>Buat video di Welcome Videotron.</li><li>Pindahkan ke USB (HP: USB OTG).</li><li>Colokkan USB ke port USB pada kontroler di belakang videotron.</li><li>Pilih video di pemutar kontroler, putar layar penuh.</li></ol></details>'+
@@ -516,14 +519,29 @@ document.addEventListener('click',e=>{
    case 'secclear':SEC=[];secSave();bellUpdate();if(cur==='pengaturan')vSet();break;
    case 'chk':runIntegrity(true);break;
    case 'tour':tStart();break;
-   case 'saveprof':D.user.name=$('s_n').value.trim().slice(0,60)||'Pengguna';D.user.dept=$('s_d').value.trim().slice(0,60);save();drawUser();toast('Profil disimpan');break;
+   case 'medoff':{toast('Menyimpan panduan untuk offline…');Promise.all(MEDIA.flatMap(m=>[m[0]+'.mp4',m[0]+'.pdf']).map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}))).then(()=>toast('Panduan tersimpan, bisa dibuka tanpa internet'),()=>toast('Gagal menyimpan. Periksa koneksi internet.'));break}
+   case 'saveprof':D.user.name=$('s_n').value.trim().slice(0,60)||'Pengguna';D.user.named=true;D.user.dept=$('s_d').value.trim().slice(0,60);save();drawUser();toast('Profil disimpan');break;
    case 'backup':dl('GuestHub_backup_'+today()+'.json',JSON.stringify(D),'application/json');break;
    case 'restore':{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(!j.agendas||!j.visitors)throw 0;confirmBox('Ganti seluruh data dengan file cadangan ini?',()=>{D=j;sanitize();save();drawUser();toast('Data dipulihkan');go('pengaturan')},'Pulihkan')}catch(x){toast('File cadangan tidak valid')}};i.click();break}
    case 'rmdemo':confirmBox('Hapus semua data ilustrasi? Data yang Anda buat sendiri tetap aman.',()=>{D.agendas=D.agendas.filter(x=>!x.demo);D.visitors=D.visitors.filter(v=>!v.demo&&agById(v.agendaId));save();toast('Data ilustrasi dihapus');go('pengaturan')},'Hapus');break;
    case 'wipe':confirmBox('Hapus SEMUA jadwal dan tamu? Tindakan ini tidak bisa dibatalkan.',()=>{D.agendas=[];D.visitors=[];save();toast('Semua data dihapus');go('pengaturan')},'Hapus semua');break;
   }
 });
-function drawUser(){const n=D.user.name||'';$('uname').textContent=n;$('uav').textContent=n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?'}
+const initials=n=>String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0].toUpperCase()).join('')||'?';
+function drawUser(){const n=D.user.name||'';$('uname').textContent=n;$('uav').textContent=initials(n);if(typeof cur!=='undefined'&&cur==='dashboard'&&$('view').querySelector('.hello'))vDash()}
+function nameDialog(first,after){
+  const nm=D.user.name&&D.user.name!=='Pengguna'?D.user.name:'';
+  modal('<h2>'+(first?'Selamat datang di GuestHub 👋':'Ganti nama')+'</h2><p class="sub">'+(first?'Siapa nama Anda? Nama ini tampil di sapaan Dashboard, dan inisialnya menjadi ikon profil di pojok kanan atas.':'Nama dan inisial profil akan ikut berubah.')+'</p>'+
+  '<div style="display:flex;align-items:center;gap:14px;margin:10px 0 4px"><div class="av" id="nd_av" style="width:54px;height:54px;font-size:18px">'+esc(initials(nm))+'</div><div style="flex:1"><label class="fld">Nama<input class="in" id="nd_n" maxlength="60" placeholder="Contoh: Budi Santoso" value="'+esc(nm)+'"></label></div></div>'+
+  '<label class="fld">Bagian<input class="in" id="nd_d" maxlength="60" placeholder="Contoh: PGA &amp; SHE Dept" value="'+esc(D.user.dept||'')+'"></label>'+
+  '<div class="mact">'+(first?'':'<button class="btn g" data-x>Batal</button>')+'<button class="btn" data-ok>Simpan</button></div>',m=>{
+    const i=m.querySelector('#nd_n');i.focus();i.oninput=()=>{m.querySelector('#nd_av').textContent=initials(i.value)};
+    const x=m.querySelector('[data-x]');if(x)x.onclick=closeModal;
+    const ok=()=>{const v=i.value.trim();if(!v){i.focus();toast('Isi nama dulu');return}D.user.name=v.slice(0,60);D.user.dept=m.querySelector('#nd_d').value.trim().slice(0,60);D.user.named=true;save();closeModal();drawUser();toast('Halo, '+D.user.name.split(' ')[0]+'!');after&&after()};
+    m.querySelector('[data-ok]').onclick=ok;m.querySelectorAll('input').forEach(e=>e.onkeydown=ev=>{if(ev.key==='Enter')ok()});
+  })
+}
+const uchip=document.querySelector('.user');if(uchip){uchip.style.cursor='pointer';uchip.tabIndex=0;uchip.setAttribute('role','button');uchip.title='Klik untuk ganti nama';uchip.onclick=()=>nameDialog(false);uchip.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nameDialog(false)}}}
 /* ---------- PWA ---------- */
 let dp=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;try{if(sessionStorage.getItem('ghub_ix'))return}catch(x){}$('ibar').classList.add('on')});
@@ -536,6 +554,7 @@ $('q').placeholder='Cari tamu atau perusahaan…';
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){jq=e.target.value;jf='semua';go('jadwal');e.target.blur()}});
 const hv=(location.hash||'').slice(1);go(TITLE[hv]?hv:'dashboard');
 setTimeout(()=>runIntegrity(false),600);setInterval(()=>runIntegrity(false),30*60*1000);
-if(!tourSeen())setTimeout(()=>{if(!T.on&&!document.querySelector('#mdl.on'))tStart()},1200);
+if(!D.user.named)setTimeout(()=>nameDialog(true,()=>{if(!tourSeen())setTimeout(()=>{if(!T.on)tStart()},500)}),500);
+else if(!tourSeen())setTimeout(()=>{if(!T.on&&!document.querySelector('#mdl.on'))tStart()},1200);
 setInterval(()=>{if(cur==='dashboard')vDash();bellUpdate()},60000);
 })();
