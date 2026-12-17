@@ -136,6 +136,13 @@ tr.error{background:#FFF4F5}
 .company{font-size:var(--co-fs);font-weight:700;border-top:1px solid #1b2433}
 .t{white-space:nowrap}
 .toyota-mark{position:absolute;top:6%;left:2.5%;color:#d71920;font-size:var(--mark-fs);font-weight:900;letter-spacing:.08em;line-height:1}
+.fontbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;box-shadow:var(--sh);font-size:13px;color:var(--navy)}
+.fontbar label{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted)}
+.fontbar .stp{display:inline-flex;align-items:center;gap:4px}
+.fontbar .stp button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-weight:800;cursor:pointer}
+.fontbar .stp input{width:58px;height:30px;text-align:center;border:1.5px solid var(--line);border-radius:8px;font:inherit;font-weight:700;color:var(--navy);background:#fff}
+.fontbar .fsreset{height:30px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--red);font:inherit;font-weight:700;padding:0 12px;cursor:pointer}
+.fontbar small{flex-basis:100%;color:#6B7488;font-size:11.5px}
 .previewnote{font-size:11.5px;color:#6B7488;margin:10px 0 0}
 footer{text-align:center;color:#8791A5;font-size:11.5px;margin-top:24px}
 footer b{color:var(--navy)}
@@ -200,6 +207,8 @@ footer b{color:var(--navy)}
 html[data-theme=dark]{color-scheme:dark;--bg:#0E1424;--card:#172038;--ink:#E8ECF6;--muted:#9AA5BD;--line:#2B3556;--navy:#EEF1FA;
   --red-soft:#3A1A24;--red-line:#6B2A38;--blue-soft:#1B2A4D;--green-soft:#15352B;--amber-soft:#3A3217;--sh:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.3)}
 html[data-theme=dark] header,html[data-theme=dark] .template-card,html[data-theme=dark] .modebar,html[data-theme=dark] .process-guide,html[data-theme=dark] .panel,html[data-theme=dark] .queue,html[data-theme=dark] .queue li,html[data-theme=dark] .tour-pop,html[data-theme=dark] .queue .qb{background:var(--card)}
+html[data-theme=dark] .fontbar,html[data-theme=dark] .fontbar .stp button,html[data-theme=dark] .fontbar .stp input,html[data-theme=dark] .fontbar .fsreset{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .fontbar{color:var(--ink)}
 html[data-theme=dark] .template-card.active{background:#2A1B2A}
 html[data-theme=dark] .upload{background:#241C2C}
 html[data-theme=dark] .upload:hover{background:var(--red-soft)}
@@ -236,6 +245,13 @@ html[data-theme=dark] .logo::after{border-color:var(--card)}
   <button class="template-card" type="button" data-template="small"><span class="template-icon">🏷️</span><span><strong>Desk Name Visitor Kecil</strong><small>13 × 11 cm</small></span></button>
   <button class="template-card" type="button" data-template="food"><span class="template-icon">🍽️</span><span><strong>Desk Name Makanan &amp; Minuman</strong><small>8,5 × 11 cm</small></span></button>
 </nav>
+<section class="fontbar" id="fontBar" aria-label="Ukuran huruf">
+  <strong>Ukuran huruf (pt)</strong>
+  <label>Nama <span class="stp"><button type="button" data-fs="n" data-d="-2" aria-label="Kecilkan nama">−</button><input id="fsName" type="number" min="8" max="120" step="1" inputmode="numeric"><button type="button" data-fs="n" data-d="2" aria-label="Besarkan nama">+</button></span></label>
+  <label id="fsCoWrap">Jabatan &amp; perusahaan <span class="stp"><button type="button" data-fs="c" data-d="-1" aria-label="Kecilkan jabatan">−</button><input id="fsCo" type="number" min="8" max="60" step="1" inputmode="numeric"><button type="button" data-fs="c" data-d="1" aria-label="Besarkan jabatan">+</button></span></label>
+  <button type="button" id="fsReset" class="fsreset">Kembalikan standar</button>
+  <small>Tersimpan per jenis name desk. Teks yang terlalu panjang tetap diperkecil otomatis agar muat.</small>
+</section>
 <nav class="modebar" aria-label="Pilih cara membuat name desk">
   <button class="modebtn active" id="excelMode" type="button">📊 Dari Excel</button>
   <button class="modebtn" id="singleMode" type="button">✍️ Buat Satu Name Desk</button>
@@ -388,6 +404,12 @@ const templates={
   small:{w:130,h:110,dim:'13 × 11 cm',perPage:2,nameFs:36,coFs:24,label:'Desk Name Visitor Kecil',name:'Nama',role:'Jabatan',company:'Nama perusahaan'},
   food:{w:85,h:110,dim:'8,5 × 11 cm',perPage:3,nameFs:25,coFs:0,label:'Desk Name Makanan & Minuman',name:'Nama makanan / minuman',role:'Keterangan',company:'Nama acara / perusahaan'}
 };
+/* ---------- Ukuran huruf yang bisa diubah ---------- */
+const FS_DEF={};Object.keys(templates).forEach(k=>FS_DEF[k]={n:templates[k].nameFs,c:templates[k].coFs});
+const FS_KEY='nd_fs_v1';
+function fsSave(){try{const o={};Object.keys(templates).forEach(k=>{if(templates[k].nameFs!==FS_DEF[k].n||templates[k].coFs!==FS_DEF[k].c)o[k]={n:templates[k].nameFs,c:templates[k].coFs}});localStorage.setItem(FS_KEY,JSON.stringify(o))}catch(e){}}
+(function(){try{const o=JSON.parse(localStorage.getItem(FS_KEY)||'{}');Object.keys(o).forEach(k=>{if(!templates[k])return;const n=+o[k].n,c=+o[k].c;if(n>=8&&n<=120)templates[k].nameFs=n;if(c>=8&&c<=60&&FS_DEF[k].c)templates[k].coFs=c})}catch(e){}})();
+
 const norm=s=>String(s??'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
 const aliases={no:['no','nomor','number','nourut','nomorurut'],name:['nama','name','namakaryawan','namapegawai','namalengkap','fullname','employee'],role:['jabatan','position','jobtitle','title','pekerjaan'],company:['perusahaan','company','namaperusahaan','organization','organisasi']};
 const safe=v=>String(v??'').trim();
@@ -682,9 +704,23 @@ function setTemplate(key){
   document.querySelectorAll('.previewnote').forEach(el=>{el.textContent=`Ukuran ${t.dim}. Panel atas terbalik 180° agar terbaca setelah dilipat.`});
   const hint=`${t.perPage===1?'Setiap data dibuat pada satu halaman':t.perPage+' name desk per halaman'} A4 landscape. Ukuran ${t.label}: ${t.dim}.`;
   $('excelHint').textContent=hint;$('singleHint').textContent=hint;
+  $('fsName').value=t.nameFs;$('fsCo').value=t.coFs||'';$('fsCoWrap').hidden=key==='food';
   refreshPreviews();
 }
 document.querySelectorAll('.template-card').forEach(b=>b.addEventListener('click',()=>setTemplate(b.dataset.template)));
+function fsApply(kind,val){
+  const t=templates[currentTemplate];val=Math.round(+val);
+  if(kind==='n'){if(!(val>=8&&val<=120))return;t.nameFs=val}else{if(currentTemplate==='food'||!(val>=8&&val<=60))return;t.coFs=val}
+  fsSave();setTemplate(currentTemplate);
+}
+document.querySelectorAll('#fontBar [data-fs]').forEach(b=>b.addEventListener('click',()=>{
+  const t=templates[currentTemplate],cur=b.dataset.fs==='n'?t.nameFs:t.coFs;
+  fsApply(b.dataset.fs,cur+(+b.dataset.d));
+}));
+$('fsName').addEventListener('change',e=>{fsApply('n',e.target.value);e.target.value=templates[currentTemplate].nameFs});
+$('fsCo').addEventListener('change',e=>{fsApply('c',e.target.value);e.target.value=templates[currentTemplate].coFs});
+$('fsReset').addEventListener('click',()=>{const t=templates[currentTemplate],d=FS_DEF[currentTemplate];t.nameFs=d.n;t.coFs=d.c;fsSave();setTemplate(currentTemplate);toast('Ukuran huruf dikembalikan ke standar.','ok')});
+
 
 function setMode(mode){
   const single=mode==='single';

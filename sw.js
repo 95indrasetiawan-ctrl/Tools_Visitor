@@ -1,4 +1,4 @@
-const CACHE='guesthub-v8';
+const CACHE='guesthub-v9';
 const CORE=['./','index.html','app.js','theme.js','manifest.webmanifest','welcome.html','namedesk.html','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','integrity.json','pdfmini.js','xlsxmini.js'];
 const LIBS=[];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);
